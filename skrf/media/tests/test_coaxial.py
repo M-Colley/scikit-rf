@@ -73,6 +73,9 @@ class MediaTestCase(unittest.TestCase):
         # Neper/m
         coax = Coaxial.from_attenuation_VF(frequency=frequency, VF=1, att=_att, unit='Np/m')
         assert_almost_equal(coax.gamma.real,  _att)
+        for unit in ('Neper/m', 'N/m'):
+            coax = Coaxial.from_attenuation_VF(frequency=frequency, VF=1, att=_att, unit=unit)
+            assert_almost_equal(coax.gamma.real,  _att)
         # Neper/feet
         coax = Coaxial.from_attenuation_VF(frequency=frequency, VF=1, att=_att, unit='Np/feet')
         assert_almost_equal(coax.gamma.real,  _att*meter_2_feet())

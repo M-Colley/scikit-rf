@@ -244,7 +244,7 @@ class Coaxial(DistributedCircuit, Media):
             alpha = db_2_np(att/feet_2_meter())
         elif unit in ('dB/100ft', 'dB/100feet'):
             alpha = db_2_np(db_per_100feet_2_db_per_100meter(att)/100)
-        elif unit in ('Np/m', 'np/m', 'n/m'):
+        elif unit in ('Neper/m', 'Np/m', 'np/m', 'N/m', 'n/m'):
             alpha = att
         elif unit in ('Neper/feet', 'Neper/ft',
                       'Np/feet', 'Np/ft',
